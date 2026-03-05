@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Off Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header card">
+        <h1>Time Off Tracker</h1>
+        <p>Track submitted time off in your browser.</p>
+      </header>
+
+      <section class="card" aria-labelledby="entry-form-title">
+        <h2 id="entry-form-title">Add Time Off Entry</h2>
+
+        <form id="entry-form" class="entry-form">
+          <div class="form-grid">
+            <label>
+              Start Date
+              <input type="date" id="startDate" name="startDate" required />
+            </label>
+
+            <label>
+              End Date (optional)
+              <input type="date" id="endDate" name="endDate" />
+            </label>
+
+            <label>
+              Hours
+              <input
+                type="number"
+                id="hours"
+                name="hours"
+                min="0"
+                step="0.25"
+                required
+              />
+            </label>
+
+            <label>
+              Type
+              <select id="type" name="type" required>
+                <option value="PTO">PTO</option>
+                <option value="Sick">Sick</option>
+                <option value="Holiday">Holiday</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea id="notes" name="notes" rows="3" placeholder="Optional notes..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Add Entry</button>
+            <button type="button" id="export-btn" class="btn">Export JSON</button>
+            <button type="button" id="import-btn" class="btn">Import JSON</button>
+            <input type="file" id="import-file" accept="application/json" hidden />
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="entries-title">
+        <h2 id="entries-title">Entries</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date(s)</th>
+                <th>Hours</th>
+                <th>Type</th>
+                <th>Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="entries-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <div class="summary-grid">
+          <article>
+            <h3>Total Hours Overall</h3>
+            <p id="overall-total" class="summary-value">0</p>
+          </article>
+          <article>
+            <h3>Totals by Type</h3>
+            <ul id="type-totals" class="summary-list"></ul>
+          </article>
+          <article>
+            <h3>Totals by Month</h3>
+            <ul id="month-totals" class="summary-list"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
